@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+.aws/
+artifacts/
+models/
+*.log
+*.pem
+*.key
+*.mp4
+*.wav
+*.sqlite*
+*.zip
+snapshot.json
+editor.enabled
