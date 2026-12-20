@@ -29,6 +29,12 @@ The hosted demo has a shared processing allowance. Uploaded media and derived re
 
 A cook may announce an addition before pouring it. The pipeline considers timing, direction and destination. It also checks whether a repeated quantity is a recap. A second mention of “two tablespoons” should not automatically double the seasoning. General cooking tips are labelled separately.
 
+## Development notes
+
+[Version history](CHANGELOG.md) · [Architecture](docs/ARCHITECTURE.md) · [Experiments](docs/EXPERIMENTS.md) · [Evaluation](docs/EVALUATION.md) · [Open problems](docs/CHALLENGES.md)
+
+Follow the [pinch of salt experiment](docs/EXPERIMENTS.md) from a missed step to a close-up replay, or inspect the [ten-upload evaluation](docs/EVALUATION.md) to see where the matching still falls short.
+
 ## How it works
 
 ```mermaid
