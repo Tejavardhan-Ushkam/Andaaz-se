@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Andaaz Se — Family recipes</title>
+<link rel="stylesheet" href="/studio-assets/style.css?v=2">
+<script defer src="/studio-assets/languages.js?v=30"></script>
+<script defer src="/studio-assets/app.js?v=30"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/" aria-label="Andaaz Se"><span class="mark">अ</span><span>andaaz<span class="accent"> se.</span></span></a><div class="header-controls"><label for="ui-lang" data-t="interface">App language</label><select id="ui-lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select><div class="health" id="health" role="status"><i></i><span data-t="connecting">Connecting</span></div></div></header>
+<main>
+<section class="intro"><div><h1 data-t="heading">Family recipes, made easy.</h1><p data-t="intro">Save a cooking video, turn it into a simple recipe, and cook in your own language.</p></div></section>
+<div class="workspace">
+<aside class="source">
+<div class="section-title"><h2 data-t="yourVideo">Your cooking video</h2></div>
+<label class="drop" id="drop"><input id="file" type="file" accept="video/mp4,.mp4"><span class="upload-icon">↑</span><strong id="file-label" data-t="upload">Choose a video</strong><small data-t="limit">MP4 · up to 5 min / 50 MiB</small></label>
+<div class="or" data-t="tryExample">Or try an example</div>
+<div class="samples" id="samples">
+<button class="sample" data-sample="cooking"><span class="sample-icon">◉</span><span><strong data-t="vade">Urad dal vade</strong></span><span class="arrow">→</span></button>
+<button class="sample" data-sample="dough"><span class="sample-icon">◎</span><span><strong data-t="dough">Dough preparation</strong></span><span class="arrow">→</span></button>
+</div>
+<label class="language-field" for="source-lang"><span data-t="spokenLang">Language spoken in the video</span><select id="source-lang" aria-describedby="spoken-lang-help"><option value="auto" data-t="autoDetect">Auto-detect</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option><option value="en">English</option></select><small id="spoken-lang-help" class="micro" data-t="spokenLangHelp">Choose the spoken language if automatic recognition gets it wrong.</small></label>
+<label class="language-field" for="recipe-lang"><span data-t="recipeLang">Recipe language</span><select id="recipe-lang"><option value="en">English (base recipe)</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select></label>
+<button class="primary" id="generate" disabled><span data-t="make">Make my recipe</span><span>→</span></button>
+<div class="progress" id="progress" hidden role="status"><div class="progress-top"><span id="stage"></span></div><div class="track"><div id="bar"></div></div><p id="progress-note"></p></div>
+<p id="error" class="error" role="alert" hidden></p>
+<section class="recent"><div class="section-title"><h3 data-t="recent">Saved recipes</h3><button class="plain" id="refresh" data-t="refresh">Refresh</button></div><div id="history"></div></section>
+<p class="source-note">Examples: Humyn Labs, APAC Egocentric Residential Voiceover · CC BY 4.0.</p>
+</aside>
+<div class="mainwork" id="mainwork">
+<section class="recipe-card" id="recipe-card" aria-live="polite"><div class="section-title"><h2 data-t="recipe">Your recipe</h2><button class="secondary" id="export" disabled data-t="download">Save recipe</button></div>
+<div id="empty-recipe" class="empty-recipe"><h3 data-t="emptyTitle">Cook with confidence.</h3><p data-t="emptyText">Choose a video to get ingredients, simple instructions and tips for what to look for.</p></div>
+<div id="result" hidden><h2 id="title" class="recipe-title"></h2><div id="summary" class="summary"></div><div class="notice" id="warning"></div>
+<div class="recipe-actions"><button id="cook-start" class="primary" data-t="startCook">Start cooking</button><button id="print" class="secondary" data-t="print">Print</button><button id="share" class="secondary" data-t="share">Share</button></div>
+<div class="result-language"><label for="result-lang" data-t="resultLang">Read this recipe in</label><div class="result-language-controls"><select id="result-lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="te">తెలుగు</option></select><button id="translate" class="secondary" data-t="changeLanguage">Apply</button></div></div>
+<p id="translation-status" role="status" class="micro"></p>
+<div class="tabs" role="tablist" aria-label="Recipe"><button role="tab" aria-selected="true" data-tab="ingredients" data-t="ingredients">Ingredients</button><button role="tab" aria-selected="false" data-tab="steps" data-t="steps">Steps</button><button role="tab" aria-selected="false" data-tab="questions" data-t="questions">Ask the cook</button><button role="tab" aria-selected="false" data-tab="speech" data-t="speech">Spoken words</button></div>
+<div id="ingredients" class="tab-panel" role="tabpanel"></div><div id="steps" class="tab-panel" role="tabpanel" hidden></div><div id="questions" class="tab-panel" role="tabpanel" hidden></div><div id="speech" class="tab-panel" role="tabpanel" hidden></div>
+</div></section>
+<section class="player-card" id="player-card"><div class="section-title"><h2 data-t="watch">Watch the original</h2><span class="tag neutral" id="video-tag" data-t="noVideo">No video</span></div>
+<div class="video-shell"><video id="video" controls playsinline preload="metadata" hidden></video><div class="video-empty" id="video-empty"><span class="play-ring">▷</span><strong data-t="videoEmpty">Your cooking video will appear here</strong></div></div>
+<details class="details" id="timeline-details"><summary data-t="timeline">Show video timeline</summary><div class="timeline-head"><span id="clock">0:00 / —</span></div>
+<div class="timeline" id="timeline"><div class="lane"><span data-t="voice">Voice</span><div class="rail" id="voice-rail"></div></div><div class="lane"><span data-t="visual">Visual</span><div class="rail" id="visual-rail"></div></div></div>
+<p class="micro" id="timeline-note"></p></details>
+</section>
+</div></div>
+</main>
+<dialog id="cook-dialog"><div class="cook-top"><span id="cook-counter"></span><button class="secondary" id="cook-close" data-t="close">Close</button></div><h2 id="cook-instruction"></h2><p id="cook-tip" class="cue" hidden></p><p id="cook-unknown" class="unknown"></p><div id="cook-video-actions" class="cook-actions"></div><p id="listen-status" class="micro" role="status"></p><div class="cook-nav"><button id="cook-prev" class="secondary" data-t="back">Back</button><button id="cook-listen" class="secondary" data-t="listen">Read aloud</button><button id="cook-next" class="primary" data-t="next">Next</button></div></dialog>
+<footer data-t="disclaimer">AI-assisted recipe. Check unfamiliar ingredients, quantities and cooking cues with the original cook.</footer>
+</body></html>
