@@ -11,7 +11,7 @@ When someone teaches a family recipe, their hands often finish the sentence. And
 
 ## Try it with a cooking clip
 
-1. Select an MP4 you have permission to share, up to 5 minutes and 50 MiB.
+1. Select an MP4 you have preferably, up to 5 minutes and within 500 MiB only.
 2. Choose the language spoken in the video or use auto-detection. Select the recipe language independently.
 3. Compare an ingredient with its spoken amount. Open a cooking step and replay the relevant moment.
 4. Look for a change in texture or colour. If a measurement is missing, check the clip or ask the cook.
